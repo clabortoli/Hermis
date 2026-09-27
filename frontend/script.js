@@ -61,3 +61,65 @@ botaoEnviar.addEventListener('click', enviarMensagem);
 
 // Atualiza a barra assim que a página carrega
 atualizarPainelOpenAI();
+
+// Busca o histórico salvo e mostra na tela
+async function carregarHistoricoNaTela() {
+  try {
+    const resposta = await fetch('http://localhost:3000/api/historico');
+    const dados = await resposta.json();
+
+    dados.historico.forEach((mensagem) => {
+      const autor = mensagem.role === 'user' ? 'usuario' : 'ia';
+      adicionarMensagem(mensagem.content, autor);
+    });
+
+  } catch (erro) {
+    console.error('Erro ao carregar histórico:', erro);
+  }
+}
+
+// Mostra o histórico assim que a página carrega
+carregarHistoricoNaTela();
+
+// Verifica se o Hermis já tem um "quarto" configurado
+async function verificarConfiguracao() {
+  try {
+    const resposta = await fetch('http://localhost:3000/api/configuracao');
+    const dados = await resposta.json();
+
+    if (!dados.pastaBase) {
+      document.getElementById('tela-configuracao').style.display = 'flex';
+    }
+  } catch (erro) {
+    console.error('Erro ao verificar configuração:', erro);
+  }
+}
+
+// Envia a pasta escolhida para o backend
+async function confirmarPasta() {
+  const pasta = document.getElementById('campo-pasta').value.trim();
+  if (pasta === '') return;
+
+  try {
+    const resposta = await fetch('http://localhost:3000/api/configurar-pasta', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pasta: pasta }),
+    });
+
+    const dados = await resposta.json();
+
+    if (dados.sucesso) {
+      document.getElementById('tela-configuracao').style.display = 'none';
+    } else {
+      alert('Não foi possível usar essa pasta: ' + dados.erro);
+    }
+  } catch (erro) {
+    console.error('Erro ao confirmar pasta:', erro);
+  }
+}
+
+document.getElementById('botao-confirmar-pasta').addEventListener('click', confirmarPasta);
+
+// Roda a verificação assim que a página carrega
+verificarConfiguracao();

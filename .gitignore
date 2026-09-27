@@ -1,6 +1,8 @@
 # Nunca subir a chave de API e dados sensíveis
 backend/.env
 backend/gastos.json
+backend/historico.json
+backend/configuracao.json
 
 # Pasta de pacotes instalados (muito pesada, e recriável com npm install)
 backend/node_modules/
