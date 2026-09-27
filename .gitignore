@@ -1,0 +1,10 @@
+# Nunca subir a chave de API e dados sensíveis
+backend/.env
+backend/gastos.json
+
+# Pasta de pacotes instalados (muito pesada, e recriável com npm install)
+backend/node_modules/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Hermis</h1>
+  </header>
+
+  <main>
+    <section id="painel-ias">
+      <div class="ia-card ia-openai">
+        <span class="ia-nome">🔵 OPENAI</span>
+        <div class="barra-fundo">
+          <div class="barra-preenchida" id="barra-openai" style="width: 100%;"></div>
+        </div>
+        <span class="ia-saldo" id="saldo-openai">Carregando...</span>
+      </div>
+
+      <div class="ia-card ia-claude">
+        <span class="ia-nome">🟣 CLAUDE</span>
+        <div class="barra-fundo">
+          <div class="barra-preenchida" style="width: 60%;"></div>
+        </div>
+        <span class="ia-saldo">US$ 3,00 restantes (estimado)</span>
+      </div>
+
+      <div class="ia-card ia-gemini">
+        <span class="ia-nome">🟢 GEMINI</span>
+        <div class="barra-fundo">
+          <div class="barra-preenchida" style="width: 100%;"></div>
+        </div>
+        <span class="ia-saldo">US$ 5,00 restantes (estimado)</span>
+      </div>
+    </section>
+
+    <section id="chat">
+      <div id="mensagens">
+        <!-- as mensagens da conversa vão aparecer aqui -->
+      </div>
+
+      <div id="area-envio">
+        <input type="text" id="campo-mensagem" placeholder="Digite sua mensagem...">
+        <button id="botao-enviar">Enviar</button>
+      </div>
+
+      <p id="carregando" style="display:none;">Pensando...</p>
+    </section>
+  </main>
+      </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
