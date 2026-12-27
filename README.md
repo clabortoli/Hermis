@@ -8,8 +8,10 @@ O Hermis é meu projeto pessoal para aprender desenvolvimento web e explorar com
 
 ## Funcionalidades atuais
 
-- 💬 Chat funcional com a API da OpenAI (modelo `gpt-5-mini`)
+- 💬 Chat com a OpenAI (`gpt-5-mini`) ou o Claude (`claude-opus-5-6`), com histórico compartilhado
+- 🔒 A IA só lê as pastas que você liberar e só escreve no próprio "quarto"
 - 💰 Painel visual de custo estimado, calculado em tempo real com base no uso de tokens
+- 🧠 Memória: preferências e resumos curtos no lugar da conversa inteira, o que gasta menos tokens
 - 💾 Persistência de gastos entre reinicializações do servidor
 - 🎨 Interface web responsiva, com tema escuro
 
@@ -17,7 +19,7 @@ O Hermis é meu projeto pessoal para aprender desenvolvimento web e explorar com
 
 - **Frontend:** HTML, CSS e JavaScript puro
 - **Backend:** Node.js + Express
-- **IA:** SDK oficial da OpenAI
+- **IA:** SDKs oficiais da OpenAI e da Anthropic
 
 ## Como rodar o projeto
 
@@ -27,22 +29,22 @@ O Hermis é meu projeto pessoal para aprender desenvolvimento web e explorar com
 cd backend
 npm install
 
-3. Crie um arquivo `.env` dentro de `backend/` com sua própria chave de API:
+3. Crie um arquivo `.env` dentro de `backend/` com suas próprias chaves de API (basta uma delas para começar):
 
 PORT=3000
 OPENAI_API_KEY=sua_chave_aqui
+ANTHROPIC_API_KEY=sua_chave_aqui
 
 4. Inicie o servidor:
 
-node server.js
+npm start
 
-5. Abra o arquivo `frontend/index.html` no navegador (recomendo usar a extensão Live Server do VS Code)
+5. Abra http://localhost:3000 no navegador
 
 ## Próximos passos
 
-- Integração com Claude (Anthropic) e Gemini (Google)
+- Integração com Gemini (Google)
 - Roteador inteligente para escolher automaticamente qual IA usar
-- Sistema de memória e histórico de conversas
 - Versão empacotada para desktop e mobile
 
 ## Sobre mim

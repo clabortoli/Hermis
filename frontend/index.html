@@ -33,18 +33,37 @@
       <div class="ia-card ia-claude">
         <span class="ia-nome">🟣 CLAUDE</span>
         <div class="barra-fundo">
-          <div class="barra-preenchida" style="width: 60%;"></div>
+          <div class="barra-preenchida" id="barra-claude" style="width: 100%;"></div>
         </div>
-        <span class="ia-saldo">US$ 3,00 restantes (estimado)</span>
+        <span class="ia-saldo" id="saldo-claude">Carregando...</span>
       </div>
 
       <div class="ia-card ia-gemini">
         <span class="ia-nome">🟢 GEMINI</span>
         <div class="barra-fundo">
-          <div class="barra-preenchida" style="width: 100%;"></div>
+          <div class="barra-preenchida" style="width: 0%;"></div>
         </div>
-        <span class="ia-saldo">US$ 5,00 restantes (estimado)</span>
+        <span class="ia-saldo">Em breve</span>
       </div>
+
+      <details class="painel" id="painel-pastas">
+        <summary>📁 Pastas que o Hermis pode ler</summary>
+        <p>O conteúdo lido é enviado para a IA escolhida. O quarto do Hermis já está incluído.</p>
+        <ul id="lista-pastas"></ul>
+        <div class="linha-pasta">
+          <input type="text" id="campo-pasta-leitura" placeholder="Ex: C:\Hermis\projeto" aria-label="Pasta para liberar">
+          <button id="botao-liberar-pasta">Liberar</button>
+        </div>
+        <p id="erro-pasta" role="alert"></p>
+      </details>
+
+      <details class="painel" id="painel-memoria">
+        <summary>🧠 Memória do Hermis</summary>
+        <h3>Preferências</h3>
+        <ul id="lista-preferencias"></ul>
+        <h3>Resumo</h3>
+        <ul id="lista-resumos"></ul>
+      </details>
     </section>
 
     <section id="chat">
@@ -53,14 +72,16 @@
       </div>
 
       <div id="area-envio">
+        <select id="escolha-ia" aria-label="IA que vai responder">
+          <option value="openai">OpenAI</option>
+          <option value="claude">Claude</option>
+        </select>
         <input type="text" id="campo-mensagem" placeholder="Digite sua mensagem...">
         <button id="botao-enviar">Enviar</button>
       </div>
 
       <p id="carregando" style="display:none;">Pensando...</p>
     </section>
-  </main>
-      </section>
   </main>
 
   <script src="script.js"></script>

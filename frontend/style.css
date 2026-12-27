@@ -173,3 +173,64 @@ main {
   color: white;
   cursor: pointer;
 }
+
+#escolha-ia {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+.painel {
+  font-size: 14px;
+}
+
+.painel summary {
+  cursor: pointer;
+}
+
+.painel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.painel li,
+.linha-pasta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.linha-pasta input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+.painel button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: #444;
+  color: white;
+  cursor: pointer;
+}
+
+.painel h3 {
+  margin: 12px 0 8px;
+  font-size: 14px;
+}
+
+#lista-resumos {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#erro-pasta {
+  color: #ff8a8a;
+  margin: 0;
+}
